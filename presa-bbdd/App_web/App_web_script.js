@@ -57,3 +57,32 @@ function enviarOrden(dispositivo, estado)
     .then(() => console.log('Orden enviada: ', dispositivo, estado))
     .catch(error => console.error('Error: ', error));
 }
+
+
+//Para leer el sensor y que se devuelva el valor
+async function leerSensor(nombre)
+{
+    const respuesta = await fetch(NODERED + nombre);
+    return (await respuesta.text()).trim();
+}
+
+//Actualizamos sensores en la página
+async function actualizarSensor()
+{
+    try {
+        const nivel = await leerSensor('nivel');
+        document.getElementById('valor-nivel').textContent = nivel;
+        document.getElementById('barra-nivel').style.width = nivel + '%';
+
+        document.getElementById('valor-luz').textContent = await leerSensor('luz');
+        document.getElementById('valor-vibracion').textContent = await leerSensor('vibracion');
+
+    } catch (error) {
+        console.error('Error leyendo los sensores: ', error);
+        
+    }
+}
+
+//Se repite cada 2 segundos
+setInterval(actualizarSensores, 2000);
+actualizarSensores();

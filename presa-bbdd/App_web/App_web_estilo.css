@@ -226,7 +226,7 @@ body {
 
 /*Parte coloreada de la barra*/
 .barra-nivel {
-    width: 65%;
+    width: 0%;
     height: 100%;
     background: linear-gradient(90deg, var(--teal), var(--verde-agua));
     border-radius: 20px;
