@@ -41,3 +41,19 @@ enlacesMenu.forEach(function(enlace) {
     });
 
 });
+
+
+
+/*PARA CONFIGURAR LOS BOTONES DE LOS ACTUADORES CON NODERED*/
+//Dirección de NodeRED
+const NODERED = 'http://192.168.1.146:1880/';
+
+function enviarOrden(dispositivo, estado)
+{
+    fetch(NODERED + dispositivo, {
+        method: 'POST',
+        body: estado
+    })
+    .then(() => console.log('Orden enviada: ', dispositivo, estado))
+    .catch(error => console.error('Error: ', error));
+}

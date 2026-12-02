@@ -194,8 +194,8 @@
                             <p>Cerradas</p>
 
                             <!--Botones-->
-                            <button>Abrir</button>
-                            <button>Cerrar</button>
+                            <button onclick="enviarOrden('compuertas', 'ABRIR')">Abrir</button>
+                            <button onclick="enviarOrden('compuertas', 'CERRAR')">Cerrar</button>
                         </article>
 
                         <!--Actuador de iluminación-->
@@ -205,8 +205,8 @@
                             <p>Apagada</p>
 
                             <!--Botones-->
-                            <button>Activar</button>
-                            <button>Desactivar</button>
+                            <butto onclick="enviarOrden('prueba_led', 'ON')">Activar</button>
+                            <button onclick="enviarOrden('prueba_led', 'OFF')">Desactivar</button>
                         </article>
 
                         <!--Actuador de alarma-->
@@ -216,19 +216,19 @@
                             <p>Apagada</p>
 
                             <!--Botones-->
-                            <button>Activar</button>
-                            <button>Desactivar</button>
+                            <button onclick="enviarOrden('alarma', 'ON')">Activar</button>
+                            <button onclick="enviarOrden('alarma', 'OFF')">Desactivar</button>
                         </article>
 
                         <!--Bomba de agua-->
                         <article class="tarjeta">
                             <h3>Bomba de agua</h3>
                             <!--Estado-->
-                            <p>Desactivada(p.ej)</p>
+                            <p>Desactivada</p>
 
                             <!--Botones-->
-                            <button>Activar</button>
-                            <button>Desactivar</button>
+                            <button onclick="enviarOrden('bomba', 'ON')">Activar</button>
+                            <button onclick="enviarOrden('bomba', 'OFF')">Desactivar</button>
                         </article>
 
                     </div>
