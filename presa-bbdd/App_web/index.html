@@ -96,7 +96,7 @@
                                     </p>
                                 </div>
 
-                                <span class="sensor-estado">
+                                <span class="sensor-estado" id="estado-nivel">
                                     Normal
                                 </span>
                             </div>
@@ -131,7 +131,7 @@
                                 </div>
 
                                 <!--Indicamos que esta oscuro-->
-                                <span class="sensor-estado estado-oscuro">
+                                <span class="sensor-estado estado-oscuro" id="estado-luz">
                                     Oscuro
                                 </span>
                             </div>
@@ -161,7 +161,7 @@
                                     </p>
                                 </div>
 
-                                <span class="sensor-estado">
+                                <span class="sensor-estado" id="estado-vibracion">
                                     Sin alertas
                                 </span>
                             </div>
@@ -190,55 +190,55 @@
                         <!--Modo de funcionamiento-->
                         <article class="tarjeta">
                             <h3>Modo</h3>
-                            <p>Automático</p>
+                            <p id="estado-modo">Automático</p>
 
-                            <button onclick="enviarOrden('modo', 'MANUAL')">Manual</button>
-                            <button onclick="enviarOrden('modo', 'AUTO')">Automático</button>
+                            <button onclick="enviarOrden('modo', 'MANUAL', 'estado-modo', 'Manual')">Manual</button>
+                            <button onclick="enviarOrden('modo', 'AUTO', 'estado-modo', 'Automático')">Automático</button>
                         </article>
 
                         <!--Actuador de las compuertas [motor]-->
                         <article class="tarjeta">
                             <h3>Compuertas</h3>
                             <!--Estado-->
-                            <p>Cerradas</p>
+                            <p id="estado-motor">Paradas</p>
 
                             <!--Botones-->
-                            <button onclick="enviarOrden('motor', 'DERECHA')">Abrir</button>
-                            <button onclick="enviarOrden('motor', 'IZQUIERDA')">Cerrar</button>
-                            <button onclick="enviarOrden('motor', 'STOP')">Parar</button>
+                            <button onclick="enviarOrden('motor', 'DERECHA', 'estado-motor', 'Abriendo...')">Abrir</button>
+                            <button onclick="enviarOrden('motor', 'IZQUIERDA', 'estado-motor', 'Cerrando...')">Cerrar</button>
+                            <button onclick="enviarOrden('motor', 'STOP', 'estado-motor', 'Paradas')">Parar</button>
                         </article>
 
                         <!--Actuador de iluminación-->
                         <article class="tarjeta">
                             <h3>Iluminación LED</h3>
                             <!--Estado-->
-                            <p>Apagada</p>
+                            <p id="estado-leds">Apagada</p>
 
                             <!--Botones-->
-                            <button onclick="enviarOrden('leds', 'ON')">Activar</button>
-                            <button onclick="enviarOrden('leds', 'OFF')">Desactivar</button>
+                            <button onclick="enviarOrden('leds', 'ON', 'estado-leds', 'Encendida')">Activar</button>
+                            <button onclick="enviarOrden('leds', 'OFF', 'estado-leds', 'Apagada')">Desactivar</button>
                         </article>
 
                         <!--Actuador de alarma-->
                         <article class="tarjeta">
                             <h3>Alarma sonora</h3>
                             <!--Estado-->
-                            <p>Apagada</p>
+                            <p id="estado-alarma">Apagada</p>
 
                             <!--Botones-->
-                            <button onclick="enviarOrden('alarma', 'ON')">Activar</button>
-                            <button onclick="enviarOrden('alarma', 'OFF')">Desactivar</button>
+                            <button onclick="enviarOrden('alarma', 'ON', 'estado-alarma', 'Sonando')">Activar</button>
+                            <button onclick="enviarOrden('alarma', 'OFF', 'estado-alarma', 'Apagada')">Desactivar</button>
                         </article>
 
                         <!--Bomba de agua-->
                         <article class="tarjeta">
                             <h3>Bomba de agua</h3>
                             <!--Estado-->
-                            <p>Desactivada</p>
+                            <p id="estado-bomba">Desactivada</p>
 
                             <!--Botones-->
-                            <button onclick="enviarOrden('bomba', 'ON')">Activar</button>
-                            <button onclick="enviarOrden('bomba', 'OFF')">Desactivar</button>
+                            <button onclick="enviarOrden('bomba', 'ON', 'estado-bomba', 'Activada')">Activar</button>
+                            <button onclick="enviarOrden('bomba', 'OFF', 'estado-bomba', 'Desactivada')">Desactivar</button>
                         </article>
 
                     </div>

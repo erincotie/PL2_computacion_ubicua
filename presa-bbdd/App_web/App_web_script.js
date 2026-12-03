@@ -48,13 +48,22 @@ enlacesMenu.forEach(function(enlace) {
 //Dirección de NodeRED
 const NODERED = 'http://192.168.1.146:1880/';
 
-function enviarOrden(dispositivo, estado)
+function enviarOrden(dispositivo, estado, idTexto, textoNuevo)
 {
     fetch(NODERED + dispositivo, {
         method: 'POST',
         body: estado
     })
-    .then(() => console.log('Orden enviada: ', dispositivo, estado))
+    .then(respuesta => {
+        if(!respuesta.ok) throw new Error('Respuesta ' + respuesta.status);
+        console.log('Orden enviada:', dispositivo, estado);
+
+        //Sólo se cambia el texto de la etiqueta si la orden ha llegado bien
+        if(idTexto)
+        {
+            document.getElementById(idTexto).textContent = textoNuevo;
+        }
+    })
     .catch(error => console.error('Error: ', error));
 }
 
@@ -70,12 +79,37 @@ async function leerSensor(nombre)
 async function actualizarSensor()
 {
     try {
-        const nivel = await leerSensor('nivel');
+        //Nivel del agua -> entre 0 y 100
+        const nivel = Number(await leerSensor('nivel'));
         document.getElementById('valor-nivel').textContent = nivel;
         document.getElementById('barra-nivel').style.width = nivel + '%';
 
-        document.getElementById('valor-luz').textContent = await leerSensor('luz');
-        document.getElementById('valor-vibracion').textContent = await leerSensor('vibracion');
+        //Para que se cambie el texto según el nivel que se haya leído
+        let textoNivel = 'Normal';
+        if(nivel < 30)
+        {
+            textoNivel = 'Bajo';
+        }
+        else if(nivel > 80)
+        {
+            textoNivel = 'Alto';
+        }
+        document.getElementById('estado-nivel').textContent = textoNivel;
+
+        //Luz -> oscuro o luminoso
+        const luz = (await leerSensor('luz')).toUpperCase();
+        const esOscuro = luz == 'OSCURO';
+        document.getElementById('valor-luz').textContent = esOscuro ? 'Oscuro' : 'Luminoso';
+
+        const estadoLuz = document.getElementById('estado-luz');
+        estadoLuz.textContent = esOscuro ? 'Oscuro' : 'Luminoso';
+        estadoLuz.classList.toggle('estado-oscuro', esOscuro);
+
+        //Vibración -> Alerta u Ok
+        const vibracion = (await leerSensor('vibracion')).toUpperCase();
+        const hayAlerta = vibracion == 'ALERTA';
+        document.getElementById('valor-vibracion').textContent = hayAlerta ? 'Vibración detectada' : '---';
+        document.getElementById('estado-vibracion').textContent = hayAlerta ? 'Con alertas' : 'Sin alertas';
 
     } catch (error) {
         console.error('Error leyendo los sensores: ', error);
@@ -84,5 +118,5 @@ async function actualizarSensor()
 }
 
 //Se repite cada 2 segundos
-setInterval(actualizarSensores, 2000);
-actualizarSensores();
+setInterval(actualizarSensor, 2000);
+actualizarSensor();
