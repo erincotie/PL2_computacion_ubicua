@@ -13,9 +13,9 @@ CREATE INDEX idx_lecturas_ts ON lecturas (ts DESC);
 CREATE TABLE ordenes (
   id        BIGSERIAL PRIMARY KEY,
   ts        TIMESTAMPTZ NOT NULL DEFAULT now(),
-  actuador  TEXT NOT NULL CHECK (actuador IN ('compuerta','leds','zumbador', 'bomba')),
+  actuador  TEXT NOT NULL CHECK (actuador IN ('compuerta','leds','sirena', 'bomba', 'motor')),
   accion    TEXT NOT NULL,   -- 'abrir','cerrar','on','off'
-  origen    TEXT NOT NULL CHECK (origen IN ('auto','usuario')),
+  origen    TEXT NOT NULL CHECK (origen IN ('esp32','usuario')),
   confirmada BOOLEAN DEFAULT FALSE  -- true cuando el ESP32 confirma la ejecución
 );
 CREATE INDEX idx_ordenes_ts ON ordenes (ts DESC);
