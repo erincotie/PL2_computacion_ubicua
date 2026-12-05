@@ -1,4 +1,4 @@
--- Lecturas periódicas de los sensores
+-- Lecturas periodicas de los sensores
 CREATE TABLE lecturas (
   id           BIGSERIAL PRIMARY KEY,
   ts           TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -9,22 +9,25 @@ CREATE TABLE lecturas (
 );
 CREATE INDEX idx_lecturas_ts ON lecturas (ts DESC);
 
--- Estado de actuadores y órdenes (automáticas y manuales)
+-- Lecturas periodicas de los sensores
+CREATE TABLE actuadores (
+  id           BIGSERIAL PRIMARY KEY,
+  ts           TIMESTAMPTZ NOT NULL DEFAULT now(),
+  compuerta  BOOLEAN,       -- ON / OFF
+  leds BOOLEAN,   -- ON / OFF
+  sirena  BOOLEAN,       -- ON / OFF
+  bomba    BOOLEAN     -- ON / OFF
+);
+CREATE INDEX idx_actuadores_ts ON actuadores (ts DESC);
+
+-- Estado de ordenes enviadas por el usuario
 CREATE TABLE ordenes (
   id        BIGSERIAL PRIMARY KEY,
   ts        TIMESTAMPTZ NOT NULL DEFAULT now(),
-  actuador  TEXT NOT NULL CHECK (actuador IN ('compuerta','leds','sirena', 'bomba', 'motor')),
+  actuador  TEXT NOT NULL CHECK (actuador IN ('compuerta','leds','sirena', 'bomba')),
   accion    TEXT NOT NULL,   -- 'abrir','cerrar','on','off'
   origen    TEXT NOT NULL CHECK (origen IN ('esp32','usuario')),
   confirmada BOOLEAN DEFAULT FALSE  -- true cuando el ESP32 confirma la ejecución
 );
 CREATE INDEX idx_ordenes_ts ON ordenes (ts DESC);
-
--- Eventos relevantes (alarmas, cambios de contexto)
-CREATE TABLE eventos (
-  id      BIGSERIAL PRIMARY KEY,
-  ts      TIMESTAMPTZ NOT NULL DEFAULT now(),
-  tipo    TEXT NOT NULL,     -- 'nivel_alto','sismo','noche','fallo_sensor'
-  detalle TEXT
-);
 
